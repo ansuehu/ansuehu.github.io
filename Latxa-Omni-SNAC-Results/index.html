@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latxa-Omni-SNAC Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+/* VOICE work: an evaluation report for colleagues
+   IDEA a control-room leaderboard: pick a task area, read one ranked gauge per metric
+   PICTURE ranked horizontal bars, the published system in alarm red, baselines in steel, ceilings as hollow bars
+   COLOUR white/night, black ink, steel, alarm red #e8251a
+   TYPE Inter Tight + Inter
+   LAYOUT title and headline figures on top; area tabs; metric chips; bars beside an explainer; full table below */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#101214,#eef1f3);--mute:light-dark(#5b6670,#9aa6b0);--panel:light-dark(#eef1f3,#21262b);--steel:light-dark(#b9c2ca,#4a535b);--line:light-dark(#d5dbe0,#2e353b);--red:#e8251a;--ours:light-dark(#101214,#dfe4e8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;max-width:15em}
+h2{font-size:clamp(22px,2.4vw,30px);font-weight:600}
+h3{font-size:18px;font-weight:600}
+p{margin:.5em 0 0;max-width:68ch}
+.lede{color:var(--mute);font-size:17px;margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs b small{font-size:.55em;color:var(--mute);font-weight:500}
+.figs span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 0}
+.tabs button,.chips button{font:600 15px Inter,sans-serif;padding:10px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips button{font-size:13px;font-weight:500;padding:6px 11px;min-height:36px;border-radius:18px}
+.chips button[aria-pressed=true]{border-color:var(--red);color:var(--red);font-weight:600}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.finding{font:600 clamp(20px,2.2vw,26px)/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:22px 0 4px;max-width:40em}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:16px;align-items:start}
+.chart h3{margin-bottom:4px}
+.dir{font-size:13px;color:var(--mute);margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:12px;align-items:center;padding:5px 0;font-size:14px}
+.row .nm{line-height:1.25}
+.row .nm small{display:block;color:var(--mute);font-size:12px}
+.track{height:22px;position:relative}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--steel)}
+.fill.ours{background:var(--ours)}.fill.star{background:var(--red)}
+.fill.ref{background:transparent;border:2px dashed var(--steel)}
+.tick{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red);border-radius:1px}
+.fill.star~.tick{background:var(--ink)}
+.v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.v.na{color:var(--mute);font-weight:400;font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:14px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.card{background:var(--panel);border-radius:8px;padding:18px 20px}
+.card p{font-size:15px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:15px}.card li{margin:4px 0}
+.scroll{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 28px;margin-top:12px;font-size:15px}
+.sys b{display:block;font-family:"Inter Tight",sans-serif}
+.sys span{color:var(--mute);font-size:14px}
+.foot{color:var(--mute);font-size:13px}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:900px){.head,.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 4.6em}.track{grid-column:1/-1;order:3}}
+</style>
+
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>Latxa-Omni-SNAC results, task by task</h1>
+      <p class="lede">The Basque speech assistant built on Latxa-Qwen3.5-4B, compared with its predecessor Latxa-Omni, the Llama versions, Whisper → LLM cascades, Qwen3-Omni and the base text models. Pick an area and a metric.</p>
+    </div>
+    <div class="figs">
+      <div><b>4.40 <small>/ 5</small></b><span>judge score, spoken chats (old system 3.59)</span></div>
+      <div><b>4.35%</b><span>answer WER (old 7.72%)</span></div>
+      <div><b>344 ms</b><span>to first audio, streamed</span></div>
+      <div><b>0.629</b><span>EusListening, above the 8B cascade</span></div>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="finding" id="finding"></p>
+  <div class="chips" id="chips"></div>
+  <div class="grid">
+    <div class="chart">
+      <h3 id="mname"></h3>
+      <div class="dir" id="mdir"></div>
+      <div id="rows"></div>
+      <div class="key" id="key"></div>
+    </div>
+    <aside class="card" id="about"></aside>
+  </div>
+  <div class="scroll"><table id="tbl"></table></div>
+  <p class="foot" id="tnote"></p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>The systems</h2>
+  <div class="sys">
+    <div><b>Qwen 57497 + talker 57634</b><span>Latxa-Qwen3.5-4B thinker with LoRA r=64 on multi-task v2, SNAC talker trained on its hidden states. The reference system.</span></div>
+    <div><b>α 0.7 merge</b><span>The thinker's weights moved 30% back toward the base model (WiSE-FT), with no retraining. Best text knowledge and judge score.</span></div>
+    <div><b>Qwen v3 57592</b><span>The same recipe plus spoken follow-ups and emotion data. This is the thinker published on Hugging Face.</span></div>
+    <div><b>Talker 59016</b><span>Multi-speaker talker (six voices), trained further from 57634. Scored here with Maider's voice.</span></div>
+    <div><b>Llama 57411 / 57389</b><span>Latxa-Llama-3.1-8B thinkers, LoRA and full fine-tuning, with talker 57393.</span></div>
+    <div><b>Old Latxa-Omni</b><span>The predecessor (IberSPEECH): Llama-8B, HuBERT units and a HiFi-GAN vocoder, not streamed.</span></div>
+    <div><b>Cascades</b><span>Whisper-eu transcribes, then Latxa-Llama 8B or 70B reads the transcript.</span></div>
+    <div><b>Qwen3-Omni-30B-A3B</b><span>A general open speech model with no Basque training.</span></div>
+  </div>
+  <p class="foot" style="margin-top:20px">Results as of 14 Dec 2026, from <code>docs/results/EVAL_RESULTS.md</code> and the end-to-end run of talker 59016. All test speech is synthetic apart from the ASR, translation and EusListening clips; no human ratings yet.</p>
+</div></section>
+
+<script>
+{
+const A=[
+{k:'e2e',tab:'Spoken chat (end to end)',finding:'The Qwen system beats the old Latxa-Omni and the Llama versions on content, intelligibility and quality; the old system keeps the voice steadier.',
+ note:'2,720 spoken test chats, 5,485 answers, through the streaming demo path. Timings of v3 and α 0.7 runs are not comparable (three processes shared a GPU). Ceiling rows score the talker’s own training audio.',
+ cols:['Old Latxa-Omni','Llama LoRA 57411','Llama full FT 57389','Qwen 57497','Qwen v3 57592','Qwen 57497 α 0.7','Qwen 57497 + talker 59016','Maider TTS (ceiling)','After SNAC round trip'],
+ kinds:['base','ours','ours','ours','ours','star','ours','ref','ref'],
+ subs:['IberSPEECH','talker 57393','talker 57393, 300 chats','talker 57634','talker 57634','talker 57634','multi-speaker, Maider','training audio','codec only'],
+ m:[
+ {n:'Judge score, all answers',d:'h',u:'/5',v:[3.59,3.68,null,4.37,4.35,4.40,'pending',null,null],min:1,max:5,about:'Latxa-Llama-70B rates each answer 1–5 for helpfulness, relevance, fluency, accuracy and suitability for speech, reading the ASR transcript of the spoken answer.'},
+ {n:'Judge, first turn',d:'h',u:'/5',v:[4.14,3.80,null,4.43,4.43,4.51,'pending',null,null],min:1,max:5,about:'Judge score on the first answer of each chat.'},
+ {n:'Judge, follow-ups',d:'h',u:'/5',v:[3.05,3.55,null,4.30,4.27,4.29,'pending',null,null],min:1,max:5,about:'Judge score on later turns, which see the model’s own earlier answers. The old system loses most here.'},
+ {n:'Answer WER',d:'l',u:'%',v:[7.72,10.82,5.18,4.35,4.30,4.83,4.28,3.38,3.74],min:0,about:'The spoken answer is transcribed (HiTZ conformer) and compared with the model’s own text answer: does the speech say what the text says? Not whether the answer is right.'},
+ {n:'UTMOS (10 s windows)',d:'h',u:'',v:[2.64,3.30,null,3.30,3.30,3.29,3.29,3.45,3.06],min:1,max:5,about:'Neural predictor of naturalness (MOS, 1–5), averaged over 10 s windows so long answers are not penalised.'},
+ {n:'NISQA',d:'h',u:'',v:[4.37,4.76,null,4.80,4.80,4.80,4.80,4.83,4.78],min:1,max:5,about:'Another speech-quality predictor (overall, 1–5), on 10 s windows.'},
+ {n:'Voice consistency (SECS)',d:'h',u:'',v:[0.86,0.73,null,0.73,0.73,0.73,0.73,0.80,0.71],min:0,max:1,about:'TitaNet speaker similarity between the first and last 4 s of an answer. The SNAC codec alone drops the training audio from 0.80 to 0.71, so most of the gap to the old system is the codec.'},
+ {n:'Time to first audio',d:'l',u:' ms',v:['not streamed',329,328,344,'n/c','n/c',355,null,null],min:0,about:'From the end of the user’s speech to the first audio chunk, Whisper encoder included, on one H100.'},
+ {n:'Real-time factor',d:'l',u:'',v:[0.09,0.80,0.81,0.76,'n/c','n/c',0.79,null,null],min:0,about:'Generation time / audio length. Below 1 means faster than real time. The old system generates units after the text and vocodes them in one go, so it is fast but cannot stream.'}
+ ]},
+{k:'listen',tab:'Long-audio listening',finding:'The merged Qwen thinker understands 4–12 minute recordings better than a Whisper → Latxa-8B cascade; only the 70B cascade is ahead.',
+ note:'HiTZ EusListening, 882 multiple-choice questions on 4–12 minute Basque recordings, cut into 30 s chunks. Chance is 0.31. The red tick is the score with the audio removed: the gap is what the model actually heard. Old Llama thinkers used the earlier 981-question set.',
+ cols:['Cascade → Latxa-Llama-70B','Qwen 57497 α 0.7','Cascade → Latxa-Llama-8B','Qwen v3 α 0.7','Qwen 57497','Qwen v3 57592','Qwen3-Omni-30B-A3B','Old Llama 57347','Old Llama 57389'],
+ kinds:['base','star','base','ours','ours','ours','base','base','base'],
+ subs:['Whisper-eu transcript','','Whisper-eu transcript','','','','no Basque training','981 questions','981 questions'],
+ m:[{n:'Accuracy',d:'h',u:'',v:[0.781,0.629,0.568,0.563,0.559,0.482,0.451,0.33,0.32],t:[0.557,0.492,0.456,0.503,0.438,0.444,0.464,0.32,0.32],tl:'without audio',min:0,max:1,about:'Multiple-choice accuracy; the most likely answer letter wins. Each question is also asked without the audio, which shows how much comes from general knowledge.'}]},
+{k:'text',tab:'Text knowledge',finding:'LoRA on Qwen keeps far more Basque knowledge than full fine-tuning on Llama, and an α 0.5 merge comes within 1.5 points of the base model.',
+ note:'Mean accuracy over EusProficiency, EusTrivia, EusReading and EusExams, text input only. The goal is to stay within 1–2 points of the base model.',
+ cols:['Latxa-Qwen3.5-4B base','Qwen 57497 α 0.5','Qwen 57497 α 0.7','Qwen 57497 α 0.85','Qwen 57497','Qwen v3 57592','Latxa-Llama-3.1-8B base','Llama LoRA 57411','Llama 57389 α 0.7','Llama full FT 57389'],
+ kinds:['ref','star','ours','ours','ours','ours','ref','ours','ours','ours'],
+ subs:['text model','','','','','','text model','','',''],
+ m:[{n:'Accuracy, chat prompt',d:'h',u:'',v:[0.635,0.620,0.590,0.564,0.494,0.487,0.547,0.402,0.329,0.273],min:0,max:0.7,about:'The question in the chat template, as the model is used. Hollow bars are the text models before any speech training.'},
+ {n:'Accuracy, plain prompt',d:'h',u:'',v:[0.565,0.581,0.557,0.536,0.519,0.516,0.500,0.381,0.385,0.314],min:0,max:0.7,about:'A bare completion prompt.'}]},
+{k:'speech',tab:'Speech tasks',finding:'The Qwen thinker beats the Llama LoRA on every spoken task; v3 is within noise of it.',
+ note:'Full held-out test splits of multi-task v2, text output only (no talker), greedy decoding. Real-speech translation references are Latxa-70B translations; FLORES references are human, and the Latxa-70B rows show what the training targets reach.',
+ cols:['Llama LoRA 57411','Qwen 57497','Qwen v3 57592','Latxa-Llama-70B (text, ceiling)'],kinds:['ours','star','ours','ref'],subs:['','','','teacher of the translation rows'],
+ m:[{n:'ASR WER',d:'l',u:'%',v:[7.89,5.89,5.89,null],min:0,about:'Transcribing real Basque speech (Common Voice, Parliament, OpenSLR).'},
+ {n:'Speech → English BLEU',d:'h',u:'',v:[38.3,48.9,46.9,null],min:0,max:60,about:'Real Basque speech to English text. chrF: 61.3 / 69.6 / 67.9.'},
+ {n:'Speech → Spanish BLEU',d:'h',u:'',v:[39.3,53.4,50.9,null],min:0,max:60,about:'Real Basque speech to Spanish text. chrF: 64.1 / 74.0 / 72.2.'},
+ {n:'Speech → English BLEU (InstructS2S)',d:'h',u:'',v:[50.6,58.6,57.7,null],min:0,max:60,about:'Synthetic spoken questions to their English originals.'},
+ {n:'Text → English BLEU (FLORES)',d:'h',u:'',v:[30.5,31.4,31.0,34.7],min:0,max:40,about:'Written Basque to English on FLORES-200 devtest, human references, comparable with published MT results.'},
+ {n:'Text → Spanish BLEU (FLORES)',d:'h',u:'',v:[18.7,20.3,20.3,21.5],min:0,max:40,about:'Written Basque to Spanish on FLORES-200 devtest.'},
+ {n:'Spoken chat loss',d:'l',u:'',v:[0.585,0.541,0.549,null],min:0,about:'Cross-entropy of the reference answers to spoken questions. Lower is closer to the targets.'}]},
+{k:'merge',tab:'Merging (WiSE-FT)',finding:'An α 0.7 merge is free on speech and recovers most of the lost text knowledge; α 0.5 is the only one within 1.5 points of base text accuracy.',
+ note:'Thinker 57497 merged toward Latxa-Qwen3.5-4B in memory: weights = α · fine-tuned + (1 − α) · base. Speech tests on 500-item subsets, so they differ slightly from the full splits.',
+ cols:['Unmerged','α 0.85','α 0.7','α 0.5','Base model'],kinds:['ours','ours','star','ours','ref'],subs:['','','','','no speech'],
+ m:[{n:'Text accuracy (chat)',d:'h',u:'',v:[0.494,0.564,0.590,0.620,0.635],min:0,max:0.7,about:'The forgetting suite of the Text knowledge tab.'},
+ {n:'EusListening',d:'h',u:'',v:[0.559,null,0.629,null,null],min:0,max:1,about:'Long-audio listening accuracy (only unmerged and α 0.7 were run).'},
+ {n:'ASR WER',d:'l',u:'%',v:[4.39,4.29,4.37,4.52,null],min:0,about:'500-clip subset.'},
+ {n:'Speech → English BLEU',d:'h',u:'',v:[49.4,50.4,49.8,47.7,null],min:0,max:60,about:'500-clip subset.'},
+ {n:'Speech → Spanish BLEU',d:'h',u:'',v:[55.8,56.3,56.6,54.7,null],min:0,max:60,about:'500-clip subset.'},
+ {n:'Judge score, end to end',d:'h',u:'/5',v:[4.37,null,4.40,null,null],min:1,max:5,about:'With talker 57634, which was trained on the unmerged thinker.'}]},
+{k:'v3',tab:'Emotion & follow-ups',finding:'The v3 data works: emotion recognition jumps from 0.12 to 0.71, though disgust, fear and happiness stay weak.',
+ note:'test_para: 4,981 acted emotional clips (CREMA-D, ESD, RAVDESS) from held-out speakers; correct when the answer names the reference emotion (7 classes, chance ≈ 0.14). The red tick is 57497, which never saw this data.',
+ cols:['All','Angry','Sad','Neutral','Surprise','Fear','Happy','Disgust'],kinds:['star','ours','ours','ours','ours','ours','ours','ours'],subs:['','','','','','','',''],
+ m:[{n:'Emotion accuracy, v3 57592',d:'h',u:'',v:[0.71,0.91,0.85,0.86,0.67,0.44,0.44,0.29],t:[0.12,0.37,0.05,0.00,0.00,0.00,0.21,0.00],tl:'57497 (before v3)',min:0,max:1,about:'Accuracy per emotion. The follow-up test loss also fell, from 0.620 to 0.542, but the end-to-end judge on follow-ups did not move (4.27 vs 4.30).'}]}
+];
+let a=0,mi=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>typeof x==='number';
+const fv=(x,u)=>x===null?'—':num(x)?(x.toLocaleString('en-US',{maximumFractionDigits:3})+(u||'')):x;
+$('tabs').innerHTML=A.map((s,i)=>`<button role="tab" data-i="${i}" id="t-${s.k}">${esc(s.tab)}</button>`).join('');
+function render(){
+  const s=A[a],m=s.m[mi];
+  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i===a));
+  $('finding').textContent=s.finding;
+  $('chips').innerHTML=s.m.length>1?s.m.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===mi}">${esc(x.n)}</button>`).join(''):'';
+  $('mname').textContent=m.n;
+  $('mdir').textContent=(m.d==='h'?'Higher is better':'Lower is better')+(m.tl?'. Red tick: '+m.tl:'');
+  let idx=s.cols.map((_,i)=>i).filter(i=>m.v[i]!==null);
+  const nums=idx.filter(i=>num(m.v[i]));
+  nums.sort((x,y)=>m.d==='h'?m.v[y]-m.v[x]:m.v[x]-m.v[y]);
+  if(s.k==='v3'){nums.sort((x,y)=>x-y)}
+  idx=nums.concat(idx.filter(i=>!num(m.v[i])));
+  const allv=nums.map(i=>m.v[i]).concat((m.t||[]).filter(num));
+  const hi=m.max??Math.max(...allv)*1.08,lo=m.min??0;
+  const pct=x=>Math.max(1.5,(x-lo)/(hi-lo)*100);
+  $('rows').innerHTML=idx.map(i=>{const v=m.v[i],k=s.kinds[i];const t=m.t&&num(m.t[i])?`<div class="tick" style="left:calc(${pct(m.t[i])}% - 1px)" title="${esc(m.tl)}: ${fv(m.t[i])}"></div>`:'';
+    return `<div class="row"><div class="nm">${esc(s.cols[i])}${s.subs[i]?`<small>${esc(s.subs[i])}</small>`:''}</div><div class="track">${num(v)?`<div class="fill ${k}" style="width:${pct(v)}%"></div>`:''}${t}</div><div class="v ${num(v)?'':'na'}">${esc(fv(v,m.u))}${m.t&&num(m.t[i])?`<br><span style="font-weight:400;color:var(--mute);font-size:12px">${fv(m.t[i])}</span>`:''}</div></div>`}).join('');
+  const used=new Set(idx.map(i=>s.kinds[i]));
+  const keys=[['star','var(--red)','Highlighted system'],['ours','var(--ours)','Latxa-Omni-SNAC variants'],['base','var(--steel)','Other systems'],['ref','transparent','Reference / ceiling']].filter(x=>used.has(x[0]));
+  $('key').innerHTML=keys.map(([k,c,l])=>`<span><i style="background:${c};${k==='ref'?'border:2px dashed var(--steel)':''}"></i>${l}</span>`).join('');
+  $('about').innerHTML=`<h3>What this measures</h3><p>${esc(m.about)}</p><p class="foot" style="margin-top:12px">${esc(s.note)}</p>`;
+  const hiIdx=s.kinds.indexOf('star');
+  $('tbl').innerHTML=`<thead><tr><th>${s.k==='v3'?'Emotion':'System'}</th>${s.m.map(x=>`<th class="n">${esc(x.n)}</th>`).join('')}</tr></thead><tbody>${s.cols.map((c,i)=>`<tr class="${i===hiIdx?'hl':''}"><td>${esc(c)}</td>${s.m.map(x=>`<td class="n">${esc(fv(x.v[i],x.u))}${x.t?` <span style="color:var(--mute)">(${esc(fv(x.t[i]))})</span>`:''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('tnote').textContent=s.m.some(x=>x.v.includes('n/c'))?'n/c: not comparable, the run shared its GPU between three processes.':'';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=A[+b.dataset.i].k});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mi=+b.dataset.i;render()}});
+function route(){const i=A.findIndex(s=>s.k===location.hash.slice(1));const n=i<0?0:i;if(n!==a)mi=0;a=n;render()}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+
+</body>
+</html>
