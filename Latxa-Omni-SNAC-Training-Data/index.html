@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latxa-Omni-SNAC Training Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+img{max-width:100%}[hidden]{display:none!important}
+/* VOICE work: a reference for the next person on the project
+   IDEA a control-room data atlas: each stage is a gauge of where its rows come from
+   PICTURE one full-width stacked bar per stage, segments clickable, detail panel with a real row + audio
+   COLOUR white/night ground, black ink, steel panels, alarm red for the frozen answers and selection; modality colours
+   TYPE Inter Tight + Inter
+   LAYOUT title + key figures across the top, bar full width, detail and table side by side; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#101214,#eef1f3);--mute:light-dark(#5b6670,#9aa6b0);--panel:light-dark(#eef1f3,#21262b);--steel:light-dark(#d5dbe0,#343b42);--line:light-dark(#d5dbe0,#2e353b);--red:#e8251a;--syn:light-dark(#1f4e79,#6aa7de);--real:light-dark(#0f8a6a,#3cc79d);--para:light-dark(#b8860b,#e2b23c);--txt:light-dark(#8a959e,#6d7882);--cs:light-dark(#7a3fa0,#b67ede);--studio:light-dark(#c2410c,#f08a4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);font-weight:700;max-width:16em}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:600;margin-bottom:.5em}
+h3{font-size:20px;font-weight:600}
+p{margin:.4em 0 0;max-width:68ch}
+.lede{color:var(--mute);font-size:17px;margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--bg);padding:12px 14px}
+.figs b{display:block;font:600 clamp(22px,2.4vw,30px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 14px}
+.tabs button,.seg button{font:600 15px Inter,sans-serif;padding:10px 16px;border:1px solid var(--steel);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;margin-left:auto}
+.seg button{padding:6px 12px;min-height:36px;font-size:13px;border-radius:0}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button[aria-pressed=true]{background:var(--steel)}
+button:focus-visible,tr:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.barhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.barhead h2{margin:0;font-size:clamp(20px,2.2vw,26px)}
+.bar{display:flex;height:76px;border-radius:6px;overflow:hidden;gap:2px;background:var(--bg)}
+.bar button{border:0;padding:0;cursor:pointer;position:relative;color:#fff;font:600 13px Inter,sans-serif;text-align:left;overflow:hidden;transition:filter .15s}
+.bar button span{position:absolute;left:8px;top:8px;right:4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.bar button small{position:absolute;left:8px;bottom:8px;font-weight:500;opacity:.9;white-space:nowrap}
+.bar button:hover{filter:brightness(1.12)}
+.bar button.on{box-shadow:inset 0 0 0 3px var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;margin-top:22px;align-items:start}
+.card{background:var(--panel);border-radius:8px;padding:18px 20px}
+.detail{position:sticky;top:12px}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;margin:12px 0}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.msg{max-width:92%;padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.45;background:var(--bg);border:1px solid var(--line)}
+.msg.a{align-self:flex-end;background:color-mix(in srgb,var(--syn) 12%,var(--bg))}
+.msg .who{font-size:12px;color:var(--mute);margin-bottom:3px;display:flex;gap:8px;flex-wrap:wrap}
+.msg .ins{font-style:italic;color:var(--mute);font-size:14px}
+.msg audio{width:100%;height:36px;margin-top:6px}
+.empty{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.on{background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--red);color:#fff;margin-left:6px;vertical-align:1px}
+.steps{display:grid;gap:8px;margin-top:8px}
+.step{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.step .track{height:20px;background:var(--panel);border-radius:3px;overflow:hidden}
+.step .track div{height:100%;background:var(--ink)}
+.step .track div.new{background:var(--red)}
+.step .n{text-align:right;font-variant-numeric:tabular-nums}
+.step em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.flow div{background:var(--panel);border-radius:6px;padding:12px;font-size:14px;position:relative}
+.flow div b{display:block;font-family:"Inter Tight",sans-serif;font-size:15px;margin-bottom:4px}
+.flow div.frozen{background:color-mix(in srgb,var(--red) 14%,var(--panel));outline:2px solid var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.issues{padding-left:18px;margin:8px 0 0}ul.issues li{margin:6px 0;max-width:70ch}
+.foot{color:var(--mute);font-size:13px}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media(max-width:900px){.head,.grid,.two{grid-template-columns:minmax(0,1fr)}.detail{position:static}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bar{height:60px}.bar button span,.bar button small{display:none}.step{grid-template-columns:minmax(0,1fr) 5.5em}.step .track{grid-column:1/-1;order:3}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar button{transition:none}}
+</style>
+
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1>The data behind both training stages</h1>
+      <p class="lede">Both stages learn from one set of frozen Latxa-70B answers to spoken InstructS2S questions. Stage 1 teaches the thinker to listen; Stage 2 teaches the talker to speak those answers as SNAC tokens. Click any segment or row for its source, size and a real example with audio.</p>
+    </div>
+    <div class="figs">
+      <div><b>224,178</b><span>answered conversations (frozen)</span></div>
+      <div><b>497,283</b><span>Stage 1 train rows (v3)</span></div>
+      <div><b>602,016</b><span>Stage 2 train rows</span></div>
+      <div><b>2,746 h</b><span>Stage 2 answer speech</span></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-stage1" aria-selected="true" data-s="stage1">Stage 1 · thinker</button>
+    <button role="tab" id="tab-stage2" aria-selected="false" data-s="stage2">Stage 2 · talker</button>
+  </div>
+
+  <div class="barhead">
+    <h2 id="bartitle"></h2>
+    <div class="seg" id="unit"><button data-u="rows" aria-pressed="true">Rows</button><button data-u="hours" aria-pressed="false">Hours</button></div>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+
+  <div class="grid">
+    <div>
+      <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+      <p class="foot" id="tblnote"></p>
+    </div>
+    <aside class="card detail" id="detail" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <h2>Where every row starts: one chain of questions and answers</h2>
+  <div class="flow">
+    <div><b>InstructS2S-200K</b>199,455 English conversations, translated to Basque by Latxa-70B</div>
+    <div><b>Spoken questions</b>OmniVoice, 13 studio + 1,422 Common Voice voices; 188,667 kept after the ASR filter; + switch and recall chats</div>
+    <div class="frozen"><b>Latxa-70B answers</b>Spoken register, at most 60 words, no Markdown. 224,178 conversations. Never regenerated</div>
+    <div><b>Stage 1</b>Answers as text targets, mixed with ASR, translation, read-aloud, typed and emotion tasks</div>
+    <div><b>Stage 2</b>Answers spoken by Maider (OmniVoice), WER ≤ 0.3, encoded as 7 SNAC tokens per 85 ms</div>
+  </div>
+  <div class="two" style="margin-top:30px">
+    <div>
+      <h3 id="steptitle">How the Stage 1 set grew</h3>
+      <div class="steps" id="steps"></div>
+    </div>
+    <div>
+      <h3>Held-out splits</h3>
+      <div class="scroll"><table id="splits" style="margin-top:8px"><thead><tr><th>Split</th><th class="n">Rows</th><th>Used for</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>What to keep in mind</h2>
+    <ul class="issues">
+      <li><b>Almost all Basque speech is synthetic.</b> Every question, every Maider answer and Antton's chat answers are OmniVoice. Real Basque speech: the Stage 1 ASR and translation clips, and Antton's 13,467 Sonora studio clips (16.9 h).</li>
+      <li><b>Maider is 90% of the talker's hours.</b> The Spanish and English voices only read short clips in their own language, so they speak Basque badly.</li>
+      <li><b>Text keeps digits; audio says them.</b> Numbers and Roman numerals are spelled out only for synthesis (<code>tts_text</code>), so the talker learns to read them.</li>
+      <li><b>Translation targets are Latxa-70B output,</b> except the FLORES test sets, which have human references.</li>
+      <li><b>Instructions and v3 templates have not been reviewed by a native speaker.</b></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Where it lives</h2>
+    <p>All folders are under <code>/scratch/andoni.sudupe/datasets</code> as <code>load_from_disk</code> datasets; audio and SNAC tokens are separate files the rows point to. The project-made data is on the Hub as <a href="https://huggingface.co/datasets/Ansu/Latxa-Omni-SNAC-data">Ansu/Latxa-Omni-SNAC-data</a>. Commands, row formats and the rebuild order are in <code>docs/guide/data.md</code>.</p>
+    <p class="foot" style="margin-top:14px">Counts read from the datasets on disk on 14 Dec 2026. Stage 1 audio hours are estimates from a 1,500-row sample per task; Stage 2 hours come from the SNAC token counts. Examples are real rows chosen at random among short ones. Audio of the Aholab studio recordings is not included on this public page.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const C={syn:'var(--syn)',real:'var(--real)',para:'var(--para)',txt:'var(--txt)',cs:'var(--cs)',studio:'var(--studio)'};
+const S={
+stage1:{title:'Stage 1 (multi-task v3): 497,283 rows',hoursOk:false,
+ legend:[['syn','Synthetic Basque speech in'],['real','Real Basque speech in'],['para','Acted English emotional speech in'],['txt','Text only']],
+ note:'v3 = v2 (449,862 rows, used by thinkers 57389, 57411, 57497) + follow-ups and emotion tasks (used by 57592). Loss is on the assistant turns.',
+ items:[
+ {k:'chat',name:'Spoken chat',c:'syn',rows:184870,h:'~920',io:'Spoken question → Basque answer',src:'InstructS2S questions (OmniVoice) + Latxa-70B answers',ex:'s1:chat:chat',note:'About 2.1 spoken turns per row. Half the first turns carry a chat instruction; the rest are bare speech.'},
+ {k:'chat_mt',name:'Switch / recall chat',c:'syn',rows:34992,h:'in chat',io:'2–3 joined chats, or "what was my first question?"',src:'Multi-turn augmentation in Latxa-Omni',ex:'s1:chat:chat_mt',note:'source = chat_mt; the held-out ones form test_mt. Recall templates not yet reviewed by a native speaker.'},
+ {k:'followup',name:'Spoken follow-ups',c:'syn',rows:24835,v3:1,io:'Context-dependent follow-up ("Eta zenbat neurtzen du?") → answer',src:'Latxa-70B follow-ups on 25,000 chat seeds, spoken in the seed voice',ex:'s1:chat:followup_spoken',exAlt:['s1:chat:followup_hinted'],note:'Spoken 12,503 · typed history 6,198 · hinted (transcript as instruction) 6,134. Added because the model repeated its previous answer in spoken multi-turn.'},
+ {k:'asr',name:'ASR',c:'real',rows:60000,h:'~106',io:'Real Basque speech → transcript',src:'HiTZ composite corpus: Common Voice 30,714 · Parliament 28,788 · OpenSLR 498',ex:'s1:asr:cv',exAlt:['s1:asr:parl','s1:asr:oslr'],note:'Cased, punctuated transcripts. OpenSLR is tiny and has the worst dev WER.'},
+ {k:'st_en',name:'Speech → English',c:'real',rows:45000,h:'~81',io:'Basque speech → English text',src:'40,000 composite clips with Latxa-70B translations + 5,000 InstructS2S questions with their English original',ex:'s1:st_en:parl',exAlt:['s1:st_en:instructs2s'],note:'Reuses the ASR clips, so no new audio. The 5,000 InstructS2S rows use synthetic speech.'},
+ {k:'st_es',name:'Speech → Spanish',c:'real',rows:20000,h:'~35',io:'Basque speech → Spanish text',src:'Composite clips with Latxa-70B translations',ex:'s1:st_es:cv'},
+ {k:'para',name:'Emotion & voice',c:'para',rows:22586,v3:1,io:'Emotional speech → emotion label, voice description or empathetic Basque reply',src:'CREMA-D, RAVDESS, ESD English (26,382 clips; held-out speakers in test_para) + 2,000 neutral OmniVoice questions',ex:'s1:para_emotion:crema_d',exAlt:['s1:para_reply:esd_en','s1:para_voice:ravdess','s1:para_emotion:omnivoice_neutral'],note:'para_emotion 10,028 (incl. 2,000 neutral) · para_reply 7,359 · para_voice 5,199. Emotion accuracy rose from 0.12 to 0.71.'},
+ {k:'st_en_text',name:'Text → English',c:'txt',rows:30000,h:'0',io:'Basque text → English',src:'EusParallel sentences, Latxa-70B translations',ex:'s1:st_en_text:eusparallel'},
+ {k:'st_es_text',name:'Text → Spanish',c:'txt',rows:15000,h:'0',io:'Basque text → Spanish',src:'EusParallel sentences, Latxa-70B translations',ex:'s1:st_es_text:eusparallel'},
+ {k:'chat_text',name:'Typed chat',c:'txt',rows:20000,h:'0',io:'Typed question(s) → Basque answer',src:'The same conversations as spoken chat',ex:'s1:chat_text:chat'},
+ {k:'tts',name:'Read aloud',c:'txt',rows:20000,h:'0',io:'"Read this aloud" + text → the same text',src:'Short Latxa-70B answers',ex:'s1:tts:latxa70b_answers',note:'The thinker only copies the text here; in Stage 2 the talker speaks it.'},
+ {k:'text_replay',name:'Text replay',c:'txt',rows:20000,h:'0',io:'Typed instruction → answer',src:'HiTZ Basque Magpie',ex:'s1:text_replay:magpie',note:'Fights text forgetting. These answers still contain Markdown; they are never spoken.'}
+ ],
+ steps:[['v1 (run 57347)','chat + ASR + InstructS2S speech→English',309862,0],['v2 (57389, 57411, 57497)','+ typed tasks, real-speech translation, read-aloud, Magpie',449862,309862],['v3 (57592)','+ follow-ups and emotion tasks',497283,449862]],
+ splits:[['dev','3,398','Eval loss, per-task metrics'],['test / test_mt','2,720 / 598','End-to-end chat'],['test_asr','3,047','WER'],['test_st_en / _es','3,046 / 3,047','BLEU (Latxa-70B refs)'],['test_st_*_text','1,012 each','BLEU vs FLORES devtest (human)'],['test_followup','496','Follow-up loss'],['test_para','4,981','Emotion accuracy']]
+},
+stage2:{title:'Stage 2 (dataset_snac_multispk): 602,016 rows, 2,746 h',hoursOk:true,
+ legend:[['syn','Maider, OmniVoice (Basque)'],['real','Antton (Basque)'],['cs','Code-switching, Maider'],['studio','Studio voices, es/en']],
+ note:'Each row is a conversation; the talker speaks only the last assistant turn, conditioned on the frozen thinker’s hidden states. Answers over 30 s (12,428 rows) are skipped at training time, leaving 589,588 for talker 59016.',
+ items:[
+ {k:'chat_m',name:'Chat answers · Maider',c:'syn',rows:465516,h:2325.9,io:'Spoken chat → answer spoken by Maider',src:'Latxa-70B answers, OmniVoice clone, ASR-filtered (WER ≤ 0.3)',ex:'s2:chat_maider',exAlt:['s2:switch_maider','s2:recall_maider'],note:'Single chats 361,662 (1,834 h) · switch 55,664 (283 h) · recall 48,190 (209 h). One row per assistant turn, earlier turns as context.'},
+ {k:'tts_m',name:'Read aloud · Maider',c:'syn',rows:20000,h:99.4,io:'"Read this aloud" + text → speech',src:'The same answers, reusing their SNAC files',ex:'s2:readaloud'},
+ {k:'chat_a',name:'Chat answers · Antton',c:'real',rows:39830,h:214.5,io:'Spoken chat → answer in Antton’s voice',src:'Copies of 39,861 Maider rows re-spoken by an OmniVoice clone of Antton',ex:'s2:chat_antton',note:'Same text as the Maider rows; only audio, speaker and tokens change.'},
+ {k:'studio_a',name:'Studio · Antton',c:'real',rows:13467,h:16.9,io:'Read-aloud of a recorded sentence',src:'Sonora corpus: the only real Basque recordings in the talker data',ex:'s2:studio_antton'},
+ {k:'cs',name:'Code-switching',c:'cs',rows:27759,h:41.2,io:'Basque with Spanish/English names, plain Spanish and English',src:'Latxa-70B sentences, spoken by Maider: eu 19,059 · es 5,820 · en 2,880',ex:'s2:cs_eu',exAlt:['s2:cs_es','s2:cs_en'],note:'Teaches Maider to say foreign names. 300 held out as dev_cs.'},
+ {k:'mikel',name:'Studio · Mikel (es)',c:'studio',rows:11600,h:21.7,io:'Read-aloud, Spanish',src:'Aholab studio recordings',ex:'s2:studio_mikel'},
+ {k:'aintzane',name:'Studio · Aintzane (es)',c:'studio',rows:3944,h:6.2,io:'Read-aloud, Spanish',src:'Aholab studio recordings',ex:'s2:studio_aintzane'},
+ {k:'cori',name:'Studio · Cori (en)',c:'studio',rows:9950,h:9.9,io:'Read-aloud, English',src:'Hi-Fi TTS reader 92',ex:'s2:studio_cori'},
+ {k:'phil',name:'Studio · Phil (en)',c:'studio',rows:9950,h:9.5,io:'Read-aloud, English',src:'Hi-Fi TTS reader 6097',ex:'s2:studio_phil'}
+ ],
+ steps:[['2 · dataset_snac','Maider speech, ASR filter, SNAC',465521,0],['3 · + read-aloud','20,000 "read this aloud" rows',485521,465521],['4 · Roman numerals','2,985 answers re-spoken, 5 rows lost',485516,485516],['5 · + code-switching','27,759 eu/es/en sentences',513275,485516],['6 · + five voices','Antton, Mikel, Aintzane, Cori, Phil',602016,513275]],
+ splits:[['dev','2,288','Eval loss (first 500)'],['test','5,406','End-to-end eval, 2,720 chats'],['test_mt','1,768','Multi-turn switch / recall'],['dev_cs','300','Code-switching'],['dev_spk','250','Voice check, 50 per new voice']]
+}};
+let EX={},stage='stage1',unit='rows',sel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>typeof n==='number'?n.toLocaleString('en-US',{maximumFractionDigits:1}):n;
+const val=it=>unit==='hours'?(typeof it.h==='number'?it.h:0):it.rows;
+function render(){
+  const d=S[stage];
+  if(!d.hoursOk)unit='rows';
+  $('unit').hidden=!d.hoursOk;
+  document.querySelectorAll('#unit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===unit));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===stage));
+  $('bartitle').textContent=d.title;
+  const tot=d.items.reduce((a,it)=>a+val(it),0);
+  $('bar').innerHTML=d.items.map(it=>{const v=val(it),p=v/tot*100;return p<=0?'':`<button data-k="${it.k}" class="${sel===it.k?'on':''}" style="flex:${v} 1 0;background:${C[it.c]}" title="${esc(it.name)}: ${fmt(v)} ${unit}" aria-label="${esc(it.name)}, ${fmt(v)} ${unit}">${p>7?`<span>${esc(it.name)}</span><small>${p.toFixed(0)}%</small>`:''}</button>`}).join('');
+  $('legend').innerHTML=d.legend.map(([c,l])=>`<span><i style="background:${C[c]}"></i>${esc(l)}</span>`).join('');
+  $('tbl').querySelector('thead').innerHTML=`<tr><th>Part</th><th class="n">Rows</th><th class="n">${d.hoursOk?'Hours':'Audio h'}</th><th class="n">Share</th></tr>`;
+  $('tbl').querySelector('tbody').innerHTML=d.items.map(it=>`<tr tabindex="0" data-k="${it.k}" class="${sel===it.k?'on':''}"><td><span class="dot" style="background:${C[it.c]}"></span>${esc(it.name)}${it.v3?'<span class="tag">v3</span>':''}</td><td class="n">${fmt(it.rows)}</td><td class="n">${it.h===undefined?'—':fmt(it.h)}</td><td class="n">${(val(it)/tot*100).toFixed(1)}%</td></tr>`).join('');
+  $('tblnote').textContent=d.note;
+  $('steptitle').textContent=stage==='stage1'?'How the Stage 1 set grew':'How the Stage 2 set was built, step by step';
+  const mx=Math.max(...d.steps.map(s=>s[2]));
+  $('steps').innerHTML=d.steps.map(([a,b,n,old])=>`<div class="step"><div><b>${esc(a)}</b><em>${esc(b)}</em></div><div class="track" aria-hidden="true" style="display:flex"><div style="width:${old/mx*100}%"></div><div class="new" style="width:${Math.max(0,n-old)/mx*100}%"></div></div><div class="n">${fmt(n)}</div></div>`).join('');
+  $('splits').querySelector('tbody').innerHTML=d.splits.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+  detail();
+}
+function turnHTML(t){
+  const who=t.role==='user'?'User':'Assistant';
+  const spk=t.speaker&&t.role==='assistant'?` · ${esc(t.speaker)}`:'';
+  const mode=t.audio?(t.role==='user'?'spoken':'spoken answer'):'typed';
+  return `<div class="msg ${t.role==='user'?'u':'a'}"><div class="who"><span>${who}${spk}</span><span>${mode}</span></div>${t.instruction?`<div class="ins">${esc(t.instruction)}</div>`:''}${t.text?`<div>${esc(t.text)}</div>`:''}${t.audio?`<audio controls preload="none" src="${esc(t.audio)}"></audio>`:''}</div>`;
+}
+function exHTML(key){
+  const e=EX[key];
+  if(!e)return `<p class="empty">${Object.keys(EX).length?'No example stored for this part.':'Loading examples…'}</p>`;
+  return `<div class="foot" style="margin-top:14px">Example <code>${esc(e.id)}</code>${e.seconds?` · ${e.seconds} s, ${fmt(e.snac_len)} SNAC tokens`:''}</div><div class="chat">${e.turns.map(turnHTML).join('')}</div>`;
+}
+function detail(){
+  const d=S[stage],it=d.items.find(x=>x.k===sel)||d.items[0];
+  const box=$('detail');
+  const alt=(it.exAlt||[]).map(exHTML).join('');
+  box.innerHTML=`<h3><span class="dot" style="background:${C[it.c]}"></span>${esc(it.name)}${it.v3?'<span class="tag">v3</span>':''}</h3>
+  <dl class="meta"><dt>Task</dt><dd>${esc(it.io)}</dd><dt>Source</dt><dd>${esc(it.src)}</dd><dt>Rows</dt><dd>${fmt(it.rows)}</dd>${it.h!==undefined?`<dt>Hours</dt><dd>${fmt(it.h)}${d.hoursOk?'':' (estimate)'}</dd>`:''}${it.note?`<dt>Note</dt><dd>${esc(it.note)}</dd>`:''}</dl>${exHTML(it.ex)}${alt}`;
+}
+function pick(k){sel=k;render()}
+$('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+$('tbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-k]');if(r)pick(r.dataset.k)});
+$('tbl').addEventListener('keydown',e=>{const r=e.target.closest('tr[data-k]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(r.dataset.k)}});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.s}));
+document.querySelectorAll('#unit button').forEach(b=>b.addEventListener('click',()=>{unit=b.dataset.u;render()}));
+function route(){const h=location.hash.slice(1);if(S[h]&&h!==stage){stage=h;sel=null}render()}
+window.addEventListener('hashchange',route);
+route();
+fetch('examples.json').then(r=>r.json()).then(j=>{EX=j;detail()}).catch(()=>{EX={_:1};detail()});
+}
+</script>
+
+</body>
+</html>
